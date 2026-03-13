@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Shadow Game Hub</title>
+
+<style>
+body{
+background:black;
+color:white;
+text-align:center;
+font-family:monospace;
+}
+
+button{
+margin:10px;
+padding:10px 20px;
+background:#00ff9d;
+border:none;
+cursor:pointer;
+}
+
+canvas{
+background:#111;
+margin-top:20px;
+border:2px solid #00ff9d;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>SHADOW GAME HUB</h1>
+
+<button onclick="game1()">DODGE</button>
+<button onclick="game2()">CATCH</button>
+
+<br>
+
+<canvas id="game" width="400" height="300"></canvas>
+
+<script>
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+let mode=0;
+
+let player={x:200,y:150,size:20};
+let enemy={x:50,y:50,size:20};
+
+let coin={x:100,y:100,size:15};
+let score=0;
+
+document.addEventListener("mousemove",function(e){
+
+const rect=canvas.getBoundingClientRect();
+
+player.x=e.clientX-rect.left;
+player.y=e.clientY-rect.top;
+
+});
+
+function game1(){
+mode=1;
+}
+
+function game2(){
+mode=2;
+score=0;
+}
+
+function draw(){
+
+ctx.clearRect(0,0,400,300);
+
+ctx.fillStyle="lime";
+ctx.fillRect(player.x,player.y,player.size,player.size);
+
+if(mode===1){
+
+ctx.fillStyle="red";
+ctx.fillRect(enemy.x,enemy.y,enemy.size,enemy.size);
+
+enemy.x+=(player.x-enemy.x)*0.02;
+enemy.y+=(player.y-enemy.y)*0.02;
+
+}
+
+if(mode===2){
+
+ctx.fillStyle="yellow";
+ctx.fillRect(coin.x,coin.y,coin.size,coin.size);
+
+if(
+player.x < coin.x + coin.size &&
+player.x + player.size > coin.x &&
+player.y < coin.y + coin.size &&
+player.y + player.size > coin.y
+){
+
+score++;
+coin.x=Math.random()*380;
+coin.y=Math.random()*280;
+
+}
+
+ctx.fillStyle="white";
+ctx.fillText("Score: "+score,10,20);
+
+}
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
